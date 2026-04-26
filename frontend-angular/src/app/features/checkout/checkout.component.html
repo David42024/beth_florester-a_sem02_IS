@@ -1,0 +1,112 @@
+<div class="checkout-container">
+  <div class="checkout-header">
+    <h1>Finalizar Compra</h1>
+    <p>Completa tus datos para recibir tus flores</p>
+  </div>
+
+  <div class="checkout-grid">
+    <!-- Formulario de Envío -->
+    <div class="checkout-form-section">
+      <mat-card class="form-card">
+        <mat-card-header>
+          <mat-card-title>Datos de Entrega</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <form [formGroup]="checkoutForm" (ngSubmit)="confirmarPedido()" class="floral-form">
+            <mat-form-field appearance="outline">
+              <mat-label>Nombre Completo</mat-label>
+              <input matInput formControlName="nombreCompleto" placeholder="Ej. Maria Garcia">
+              <mat-icon matSuffix>person</mat-icon>
+              <mat-error *ngIf="checkoutForm.get('nombreCompleto')?.hasError('required')">
+                El nombre es obligatorio
+              </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Dirección de Entrega</mat-label>
+              <textarea matInput formControlName="direccion" placeholder="Calle, número, distrito..."></textarea>
+              <mat-icon matSuffix>location_on</mat-icon>
+              <mat-error *ngIf="checkoutForm.get('direccion')?.hasError('required')">
+                La dirección es necesaria para el envío
+              </mat-error>
+            </mat-form-field>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Teléfono</mat-label>
+                <input matInput formControlName="telefono" placeholder="999888777">
+                <mat-icon matSuffix>phone</mat-icon>
+                <mat-error *ngIf="checkoutForm.get('telefono')?.hasError('pattern')">
+                  Ingresa un número de 9 dígitos
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Método de Pago</mat-label>
+                <mat-select formControlName="metodoPago">
+                  <mat-option value="tarjeta">💳 Tarjeta de Crédito/Débito</mat-option>
+                  <mat-option value="transferencia">🏦 Transferencia Bancaria</mat-option>
+                  <mat-option value="contraentrega">💵 Pago Contra Entrega</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <div class="form-actions">
+              <button mat-button type="button" routerLink="/carrito">
+                <mat-icon>arrow_back</mat-icon>
+                Volver al carrito
+              </button>
+              <button mat-raised-button color="primary" type="submit" [disabled]="checkoutForm.invalid || procesando">
+                <mat-spinner diameter="20" *ngIf="procesando"></mat-spinner>
+                <span *ngIf="!procesando">Confirmar Pedido</span>
+              </button>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Resumen del Pedido -->
+    <div class="checkout-summary-section">
+      <mat-card class="summary-card">
+        <mat-card-header>
+          <mat-card-title>Resumen del Pedido</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="order-items">
+            <div class="order-item" *ngFor="let item of items">
+              <span class="item-info">
+                <strong>{{ item.cantidad }}x</strong> {{ item.producto.nombre }}
+              </span>
+              <span class="item-price">
+                {{ (item.producto.precio * item.cantidad) | soles }}
+              </span>
+            </div>
+          </div>
+          
+          <mat-divider></mat-divider>
+          
+          <div class="summary-totals">
+            <div class="total-row">
+              <span>Subtotal</span>
+              <span>{{ cart.total | soles }}</span>
+            </div>
+            <div class="total-row">
+              <span>Envío</span>
+              <span class="free">Gratis</span>
+            </div>
+            <div class="total-row final">
+              <span>Total</span>
+              <span>{{ cart.total | soles }}</span>
+            </div>
+          </div>
+        </mat-card-content>
+        <mat-card-footer>
+          <p class="secure-checkout">
+            <mat-icon>lock</mat-icon> Pago 100% seguro y encriptado
+          </p>
+        </mat-card-footer>
+      </mat-card>
+    </div>
+  </div>
+</div>

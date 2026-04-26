@@ -1,0 +1,114 @@
+# ──────────────────────────────────────────────
+# Python (Backend FastAPI + Streamlit + Scripts)
+# ──────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+
+# Entornos virtuales
+.venv/
+venv/
+ENV/
+env/
+.env
+
+# Variables de entorno (excepto el ejemplo)
+.env
+.env.local
+.env.*.local
+
+# Configuración de VS Code
+.vscode/
+
+# ──────────────────────────────────────────────
+# Angular / Node.js (Frontend Angular)
+# ──────────────────────────────────────────────
+node_modules/
+dist/
+*.js.map
+*.tsbuildinfo
+.npm
+.yarn
+.pnpm
+.eslintcache
+.stylelintcache
+.angular/
+
+# Configuración de Angular
+angular.json
+browserslist
+karma.conf.js
+tsconfig.json
+tsconfig.app.json
+tsconfig.spec.json
+
+# Archivos de bloqueo de dependencias (usualmente se commitean)
+# package-lock.json
+# yarn.lock
+
+# ──────────────────────────────────────────────
+# Streamlit (archivos temporales)
+# ──────────────────────────────────────────────
+.streamlit/
+
+# ──────────────────────────────────────────────
+# Bases de datos y archivos SQLite
+# ──────────────────────────────────────────────
+*.sqlite3
+*.db
+*.dump
+
+# ──────────────────────────────────────────────
+# Docker y volúmenes
+# ──────────────────────────────────────────────
+.docker/
+docker-compose.override.yml
+docker-compose.prod.yml
+data/
+
+# ──────────────────────────────────────────────
+# Sistema operativo y archivos del equipo
+# ──────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ──────────────────────────────────────────────
+# IDEs y editores
+# ──────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# ──────────────────────────────────────────────
+# Reportes generados (PDFs) y archivos temporales
+# ──────────────────────────────────────────────
+*.pdf
+tmp/
+temp/
+
+# ──────────────────────────────────────────────
+# Logs
+# ──────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

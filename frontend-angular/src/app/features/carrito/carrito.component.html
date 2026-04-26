@@ -1,0 +1,82 @@
+<div class="cart-container">
+  <div class="cart-header">
+    <h1>🌿 Tu Carrito Floral</h1>
+    <p>Estás a un paso de enviar alegría</p>
+  </div>
+
+  <div *ngIf="items.length > 0; else emptyCart" class="cart-content">
+    <div class="items-list">
+      <mat-card class="cart-item" *ngFor="let item of items">
+        <div class="item-main">
+          <img [src]="item.producto.imagen_url || 'https://images.unsplash.com/photo-1522673607200-1648832cee98?q=80&w=200&auto=format&fit=crop'" 
+               [alt]="item.producto.nombre" class="item-img">
+          
+          <div class="item-details">
+            <h3 class="item-name">{{ item.producto.nombre }}</h3>
+            <p class="item-price">Precio unitario: <span>{{ item.producto.precio | soles }}</span></p>
+            <p class="stock-info" [class.low]="item.producto.stock < 5">
+              Stock disponible: {{ item.producto.stock }}
+            </p>
+          </div>
+
+          <div class="quantity-controls">
+            <button mat-icon-button (click)="decrementar(item)" [disabled]="item.cantidad <= 1">
+              <mat-icon>remove_circle_outline</mat-icon>
+            </button>
+            <span class="qty">{{ item.cantidad }}</span>
+            <button mat-icon-button (click)="incrementar(item)" [disabled]="item.cantidad >= item.producto.stock">
+              <mat-icon>add_circle_outline</mat-icon>
+            </button>
+          </div>
+
+          <div class="subtotal-section">
+            <p class="subtotal-label">Subtotal</p>
+            <p class="subtotal-value">{{ (item.producto.precio * item.cantidad) | soles }}</p>
+          </div>
+
+          <button mat-icon-button color="warn" class="remove-btn" (click)="eliminar(item.id)" matTooltip="Eliminar del carrito">
+            <mat-icon>delete_outline</mat-icon>
+          </button>
+        </div>
+      </mat-card>
+    </div>
+
+    <div class="cart-summary">
+      <mat-card class="summary-card">
+        <h3>Resumen de Compra</h3>
+        <mat-divider></mat-divider>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>{{ cart.total | soles }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Envío</span>
+          <span class="free-shipping">Gratis ✨</span>
+        </div>
+        <mat-divider></mat-divider>
+        <div class="summary-row total">
+          <span>Total a Pagar</span>
+          <span>{{ cart.total | soles }}</span>
+        </div>
+        <button mat-raised-button color="primary" class="checkout-btn" (click)="irAlCheckout()">
+          Proceder al Pago
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+        <button mat-button class="continue-shopping" routerLink="/productos">
+          Continuar Comprando
+        </button>
+      </mat-card>
+    </div>
+  </div>
+
+  <ng-template #emptyCart>
+    <div class="empty-state">
+      <div class="empty-icon">🥀</div>
+      <h2>Tu carrito está vacío</h2>
+      <p>Nuestras flores están esperando por ti para florecer en tu hogar.</p>
+      <button mat-raised-button color="primary" routerLink="/productos">
+        Explorar el Catálogo
+      </button>
+    </div>
+  </ng-template>
+</div>

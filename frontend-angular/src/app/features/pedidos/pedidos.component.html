@@ -1,0 +1,21 @@
+<div class="container">
+  <h2>📦 Mis Pedidos</h2>
+  <mat-accordion>
+    <mat-expansion-panel *ngFor="let pedido of pedidos">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          Pedido #{{ pedido.id }} – {{ pedido.fecha_pedido | date:'short' }}
+        </mat-panel-title>
+        <mat-panel-description>
+          Total: {{ pedido.total | soles }} – Estado: {{ pedido.estado }}
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+      <mat-list dense>
+        <mat-list-item *ngFor="let detalle of pedido.detalles">
+          {{ detalle.producto_nombre }} x{{ detalle.cantidad }} ({{ detalle.precio_unitario | soles }} c/u)
+        </mat-list-item>
+      </mat-list>
+    </mat-expansion-panel>
+  </mat-accordion>
+  <div *ngIf="pedidos.length === 0">No tienes pedidos aún.</div>
+</div>

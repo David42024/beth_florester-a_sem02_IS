@@ -1,0 +1,100 @@
+<div class="page-container">
+  <header class="list-header">
+    <div class="title-section">
+      <h1>🌿 Nuestros Productos</h1>
+      <p class="subtitle">Encuentra el detalle perfecto para cada ocasión</p>
+    </div>
+
+    <div class="actions-section">
+      <mat-form-field appearance="outline" class="search-bar">
+        <mat-label>¿Qué flores buscas hoy?</mat-label>
+        <input matInput [(ngModel)]="searchQuery" (keyup.enter)="onSearch()" placeholder="Rosa, Girasol, SKU...">
+        <mat-icon matPrefix>search</mat-icon>
+        <button mat-icon-button matSuffix (click)="onSearch()" *ngIf="searchQuery">
+          <mat-icon>close</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <button mat-raised-button color="accent" *ngIf="auth.isAdmin()" routerLink="/admin/productos/nuevo">
+        <mat-icon>add</mat-icon> Nuevo Producto
+      </button>
+    </div>
+  </header>
+
+  <!-- Vista de Clientes: Cards Grid -->
+  <div class="products-grid" *ngIf="!auth.isAdmin()">
+    <mat-card class="product-card" *ngFor="let producto of productos">
+      <div class="card-image-wrapper">
+        <img mat-card-image [src]="producto.imagen_url || 'https://images.unsplash.com/photo-1522673607200-1648832cee98?q=80&w=400&auto=format&fit=crop'" [alt]="producto.nombre">
+        <div class="stock-badge" [class.out]="producto.stock === 0">
+          {{ producto.stock > 0 ? 'En stock' : 'Agotado' }}
+        </div>
+      </div>
+      
+      <mat-card-content>
+        <div class="card-category">Floral</div>
+        <h3 class="card-title">{{ producto.nombre }}</h3>
+        <p class="card-sku">SKU: {{ producto.sku }}</p>
+        
+        <div class="card-footer">
+          <div class="price-tag">
+            <span class="currency">S/</span>{{ producto.precio | number:'1.2-2' }}
+          </div>
+          <button mat-fab color="primary" class="add-btn" (click)="agregarAlCarrito(producto)" 
+                  [disabled]="producto.stock === 0" matTooltip="Agregar al Carrito">
+            <mat-icon>shopping_cart</mat-icon>
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Vista de Admin: Tabla Profesional -->
+  <div class="admin-table-container" *ngIf="auth.isAdmin()">
+    <mat-table [dataSource]="productos" class="professional-table">
+      <ng-container matColumnDef="sku">
+        <mat-header-cell *matHeaderCellDef> SKU </mat-header-cell>
+        <mat-cell *matCellDef="let producto"> <code>{{ producto.sku }}</code> </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="nombre">
+        <mat-header-cell *matHeaderCellDef> Producto </mat-header-cell>
+        <mat-cell *matCellDef="let producto"> {{ producto.nombre }} </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="precio">
+        <mat-header-cell *matHeaderCellDef> Precio </mat-header-cell>
+        <mat-cell *matCellDef="let producto" class="price-cell"> S/ {{ producto.precio | number:'1.2-2' }} </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="stock">
+        <mat-header-cell *matHeaderCellDef> Stock </mat-header-cell>
+        <mat-cell *matCellDef="let producto">
+          <span class="stock-indicator" [class.low]="producto.stock < 10" [class.empty]="producto.stock === 0">
+            {{ producto.stock }} und.
+          </span>
+        </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="acciones">
+        <mat-header-cell *matHeaderCellDef> Gestión </mat-header-cell>
+        <mat-cell *matCellDef="let producto">
+          <button mat-icon-button color="primary" [routerLink]="['/admin/productos/editar', producto.id]">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-cell>
+      </ng-container>
+
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+    </mat-table>
+  </div>
+
+  <mat-paginator [length]="total" [pageSize]="pageSize"
+                 (page)="onPageChange($event)" showFirstLastButtons
+                 class="custom-paginator">
+  </mat-paginator>
+</div>

@@ -1,0 +1,70 @@
+/* Estilos Globales - Bhet Florestería */
+:root {
+  --primary-green: #2d5a27;
+  --soft-green: #e8f5e9;
+  --accent-coral: #ff7f50;
+  --elegant-white: #fafafa;
+  --gold-detail: #d4af37;
+  --text-main: #333333;
+  --text-muted: #666666;
+  --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  --hover-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+body {
+  margin: 0;
+  font-family: 'Open Sans', sans-serif;
+  background-color: var(--elegant-white);
+  color: var(--text-main);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  color: var(--primary-green);
+}
+
+/* Clases de utilidad */
+.full-width { width: 100%; }
+.text-center { text-align: center; }
+.mt-1 { margin-top: 1rem; }
+.mt-2 { margin-top: 2rem; }
+.mb-1 { margin-bottom: 1rem; }
+.mb-2 { margin-bottom: 2rem; }
+
+/* Personalización Angular Material */
+.mat-toolbar.mat-primary {
+  background-color: white;
+  color: var(--primary-green);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.mat-raised-button.mat-primary {
+  background-color: var(--primary-green);
+  border-radius: 25px;
+  padding: 0 24px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.mat-card {
+  border-radius: 12px;
+  box-shadow: var(--card-shadow) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--hover-shadow) !important;
+}
+
+/* Formatos de moneda */
+.price-tag {
+  color: var(--accent-coral);
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.currency {
+  font-size: 0.8rem;
+  margin-right: 2px;
+}

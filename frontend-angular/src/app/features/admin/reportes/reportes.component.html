@@ -1,0 +1,36 @@
+<div class="container">
+  <h2>📄 Generar Reportes</h2>
+
+  <mat-card class="report-card">
+    <mat-card-title>Reporte Operacional</mat-card-title>
+    <mat-card-content>
+      <form [formGroup]="dateForm" class="date-form">
+        <mat-form-field appearance="fill">
+          <mat-label>Fecha inicio</mat-label>
+          <input matInput [matDatepicker]="pickerIni" formControlName="inicio" placeholder="dd/mm/aaaa">
+          <mat-datepicker-toggle matSuffix [for]="pickerIni"></mat-datepicker-toggle>
+          <mat-datepicker #pickerIni></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+          <mat-label>Fecha fin</mat-label>
+          <input matInput [matDatepicker]="pickerFin" formControlName="fin" placeholder="dd/mm/aaaa">
+          <mat-datepicker-toggle matSuffix [for]="pickerFin"></mat-datepicker-toggle>
+          <mat-datepicker #pickerFin></mat-datepicker>
+        </mat-form-field>
+      </form>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="generarOperacional()">Descargar PDF</button>
+    </mat-card-actions>
+  </mat-card>
+
+  <mat-card class="report-card">
+    <mat-card-title>Reporte de Gestión</mat-card-title>
+    <mat-card-content>
+      <p>Incluye KPIs, productos más vendidos y rentabilidad.</p>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="accent" (click)="generarGestion()">Descargar PDF</button>
+    </mat-card-actions>
+  </mat-card>
+</div>
